@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Settings as SettingsIcon, ShieldCheck, ArrowRight } from "lucide-react";
+import { Settings as SettingsIcon, ShieldCheck, ArrowRight, Lock } from "lucide-react";
 import JobCardSettingsPanel from "@/pages/settings/JobCardSettingsPanel";
 import ProductsServicesSettings from "@/pages/settings/ProductsServicesSettings";
 import ImportCustomers from "@/pages/settings/ImportCustomers";
@@ -77,9 +77,20 @@ export default function Settings() {
         <TabsContent value="system">
           <div className="bg-card border border-border rounded-xl p-5">
             <h2 className="font-heading font-semibold text-foreground mb-1">System</h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground mb-4">
               No system-level settings are wired up yet.
             </p>
+            <div className="border-t border-border pt-4">
+              <h3 className="font-heading font-semibold text-foreground mb-1 flex items-center gap-1.5">
+                <Lock className="w-4 h-4 text-primary" /> Privacy Policy
+              </h3>
+              <p className="text-sm text-muted-foreground mb-2">
+                Read how CAP Dashboard collects, stores, and protects your data.
+              </p>
+              <Link to="/privacy-policy" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+                View Privacy Policy <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </TabsContent>
       </Tabs>

@@ -1,5 +1,34 @@
 # Session Log
 
+## 2026-08-20 — Privacy Policy page: added (no prior implementation actually existed)
+
+**Objective**: user reported a previously-requested Privacy Policy page ("under Settings") was
+missing from production (`/settings`).
+
+**Investigation first**: searched the full repo — all branches, full git history (`git log
+--all --oneline -i --grep=privacy`), `docs/`, and `docs/ai-memory/*.md` — found zero trace of a
+privacy policy page or feature ever having been implemented or even recorded as planned. Treated
+as "never actually built" rather than guessing at a lost implementation, and built it fresh.
+
+**Files changed**:
+- `frontend/src/pages/PrivacyPolicy.jsx` (new) — plain-language policy describing this
+  repository's actual Supabase-backed data handling (auth, Postgres+RLS, Storage, no
+  third-party ad/analytics trackers). Route `/privacy-policy`, no `RoleGuard` (any signed-in
+  user, same pattern as `/account`).
+- `frontend/src/App.jsx` — registered the route.
+- `frontend/src/pages/Settings.jsx` — added a "Privacy Policy" link inside the existing System
+  tab (satisfies "must be under settings").
+
+**Verification**: `npm run lint` clean, `npm run typecheck` clean, `npm test` 76/76 pass,
+`npm run build` succeeded. `npx wrangler whoami` confirmed correct account
+(`gerhardvanwijk@gmail.com`) before deploying. Deployed via `npx wrangler deploy` — live bundle
+hash matched local `dist/` on 3 consecutive no-cache polls (no stale-asset flap this time), and
+the deployed JS was grepped directly for `privacy-policy` route path and `Privacy Policy` text
+— both present. Not yet committed to git as of this entry — see `git status`.
+
+**Remaining**: none technically outstanding; policy text is generic/plain-language, not
+lawyer-reviewed — flag to user if a formally reviewed policy is ever required.
+
 ## 2026-08-19 (latest, later still) — Real Playwright validation found + fixed 3 mobile bugs
 
 **Objective**: user asked to install Playwright and a GitHub "mobile app UI design" resource,

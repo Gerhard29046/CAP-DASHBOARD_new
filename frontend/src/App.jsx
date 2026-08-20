@@ -37,6 +37,7 @@ import KnowledgeMachineDetail from '@/pages/KnowledgeMachineDetail';
 import CalendarPage from '@/pages/CalendarPage';
 import Settings from '@/pages/Settings';
 import Account from '@/pages/Account';
+import PrivacyPolicy from '@/pages/PrivacyPolicy';
 
 
 const AuthenticatedApp = () => {
@@ -91,6 +92,9 @@ const AuthenticatedApp = () => {
               user regardless of role/permissions -- matches /clients/:id, /machines/:id,
               /job-cards/:id's existing "auth-only, no extra permission" pattern above. */}
           <Route path="/account" element={<Account />} />
+          {/* No RoleGuard: informational policy page, available to every signed-in user,
+              same pattern as /account above. Linked from Settings > System tab. */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         </Route>
       </Route>
 
