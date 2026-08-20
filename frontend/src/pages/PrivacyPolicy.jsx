@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
         <section>
           <h2 className="font-heading font-semibold mb-2">1. Who we are</h2>
           <p>
-            CAP Dashboard is an internal business management application used by CAP staff to manage
+            CAP Dashboard is an internal business management application used by Connoisseur Automotive Products staff to manage
             clients, machines, service records, and job cards. This policy explains what information the
             application collects and how it is used and protected.
           </p>
@@ -67,7 +67,7 @@ export default function PrivacyPolicy() {
         <section>
           <h2 className="font-heading font-semibold mb-2">5. Who can see your data</h2>
           <p>
-            Access is limited to authenticated CAP staff with an appropriate role and permissions. Administrators
+            Access is limited to authenticated Connoisseur Automotive Products staff with an appropriate role and permissions. Administrators
             can manage user accounts and roles. Data is not shared with external third parties except the
             infrastructure providers necessary to run the application (database, file storage, and hosting).
           </p>
