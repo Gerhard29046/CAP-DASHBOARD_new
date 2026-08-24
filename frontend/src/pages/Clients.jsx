@@ -130,14 +130,24 @@ export default function Clients() {
       />
 
       <div className="flex items-center gap-2 mb-3">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 max-w-sm sm:max-w-none">
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
           <Input
             placeholder="Search all fields…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-10 h-10"
+            className="pl-10 h-10 pr-8"
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+              aria-label="Clear search"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
         {/* Phones/tablets: filters live behind a sheet, not permanently stacked on screen. */}
         <Button
@@ -343,14 +353,14 @@ export default function Clients() {
                     <Building2 className="w-4.5 h-4.5 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="font-semibold text-foreground truncate">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="font-semibold text-foreground leading-snug">
                         {c.company_name || c.name || "Unnamed Client"}
                       </p>
-                      <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
                     </div>
                     {c.contact_person && (
-                      <p className="text-sm text-muted-foreground truncate mt-0.5">{c.contact_person}</p>
+                      <p className="text-sm text-muted-foreground mt-0.5">{c.contact_person}</p>
                     )}
                     <div className="flex items-center gap-3 mt-1.5">
                       {c.phone && (
@@ -359,8 +369,8 @@ export default function Clients() {
                         </span>
                       )}
                       {c.email && (
-                        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground truncate">
-                          <Mail className="w-3 h-3 shrink-0" /> {c.email}
+                        <span className="inline-flex items-center gap-1 text-xs text-muted-foreground min-w-0">
+                          <Mail className="w-3 h-3 shrink-0" /> <span className="truncate">{c.email}</span>
                         </span>
                       )}
                     </div>

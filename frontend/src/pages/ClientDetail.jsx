@@ -266,8 +266,8 @@ export default function ClientDetail() {
             <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
               <Building2 className="w-7 h-7 text-primary" />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-xl sm:text-2xl font-heading font-bold text-foreground leading-tight truncate">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-xl sm:text-2xl font-heading font-bold text-foreground leading-tight">
                 {client.company_name}
               </h1>
               {client.contact_person && (

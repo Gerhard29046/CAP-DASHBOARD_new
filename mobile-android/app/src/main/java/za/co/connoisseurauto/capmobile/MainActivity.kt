@@ -2338,13 +2338,12 @@ private fun ClientDetailScreen(
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(Spacing.md), contentPadding = PaddingValues(bottom = 84.dp)) {
             item {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                         Text(
                             client.text("company_name").ifBlank { "Unnamed client" },
                             style = MaterialTheme.typography.headlineSmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
+                            maxLines = 4,
+                            modifier = Modifier.weight(1f).padding(end = Spacing.sm)
                         )
                         if (user.hasPermission("clients.delete")) {
                             IconButton(onClick = { showDeleteConfirm = true }) {
