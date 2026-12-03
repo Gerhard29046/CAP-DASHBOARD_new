@@ -62,7 +62,7 @@
         "--read-only"
       ],
       "env": {
-        "SUPABASE_ACCESS_TOKEN": "${SUPABASE_ACCESS_TOKEN}"
+        "SUPABASE_ACCESS_TOKEN": "${CAP_SUPABASE_ACCESS_TOKEN}"
       },
       "optional": true,
       "requiresAuth": true
